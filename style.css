@@ -1,0 +1,155 @@
+main {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 160px 1fr;
+    grid-template-areas:
+        "header    header"
+        "nav       principal";
+    min-height: 100vh;
+    margin: 0 !important;
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: nav;
+}
+
+#principal {
+    grid-area: principal;
+}
+
+#cartas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 899.98px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "principal";
+    }
+
+    nav {
+        flex-direction: row;
+        padding: 8px 16px;
+    }
+
+    #cartas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 549.98px) {
+    #cartas {
+        grid-template-columns: 1fr;
+    }
+}
+
+header {
+    background-color: #8B2252;
+    color: white;
+    padding: 16px 24px;
+}
+
+nav {
+    background-color: #6D1A40;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: #c0185a;
+    color: white;
+}
+
+#principal {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.carta-card {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+}
+
+.carta-card img {
+    width: 100%;
+    max-width: 120px;
+    cursor: pointer;
+}
+
+.carta-card p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.carta-card button {
+    margin-top: auto;
+    padding: 6px 16px;
+    background-color: #8B2252;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.carta-card button:hover {
+    background-color: #c0185a;
+}
+
+#anterior, #siguiente {
+    margin-right: 8px;
+    padding: 8px 18px;
+    background-color: #8B2252;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#anterior:hover, #siguiente:hover {
+    background-color: #c0185a;
+}
+
+.botones-orden {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.botones-orden button {
+    padding: 8px 16px;
+    background-color: #8B2252;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.botones-orden button:hover {
+    background-color: #c0185a;
+}
